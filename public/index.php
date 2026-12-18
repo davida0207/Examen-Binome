@@ -7,6 +7,10 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
+use Bungalows\Tarification;
+use Bungalows\Remises;
+use Bungalows\Taxe;
+use Bungalows\Acompte;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -82,14 +86,71 @@ Flight::route('POST /devis', function () {
         ]);
     } else {
         // R2 : Controle de disponibilite (seulement si la demande est valide)
+        $refusDisponibilite = [];
         if (!Disponibilite::estDisponible($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+            $refusDisponibilite[] = 'Bungalow occupe sur cette periode';
+        }
+
+        // R7 : Controle du sejour minimal (seulement si la demande est valide)
+        $refusSejourMinimal = Tarification::sejourMinimal($demande['arrivee'], $demande['depart']);
+        if ($refusSejourMinimal !== null) {
+            $refusDisponibilite[] = $refusSejourMinimal;
+        }
+
+        if (!empty($refusDisponibilite)) {
             page([
-                'resultat' => ['erreurs' => ['Bungalow occupe sur cette periode']],
+                'resultat' => ['erreurs' => $refusDisponibilite],
                 'saisie' => $demande,
             ]);
         } else {
+            // R5, R6 : Calcul du devis (tarification de base)
+            $nuits = Tarification::detailNuits($bungalow['prix_base'], $demande['arrivee'], $demande['depart']);
+            $sousTotal = array_sum($nuits);
+            $nombreNuits = count($nuits);
+
+            // R8, R9, R10 : Remises
+            $remiseDuree = Remises::remiseLongueDuree($nombreNuits);
+            $remiseFidelite = Remises::remiseFidelite($db, $demande['email'], $jour, array_keys($nuits));
+            $remiseChoisie = Remises::remiseLaPlusForte($remiseDuree, $remiseFidelite);
+
+            $remiseMontant = 0;
+            $remiseTexte = 'aucune';
+            if ($remiseChoisie !== null) {
+                $remiseMontant = Remises::calculerRemise($sousTotal, $remiseChoisie['pourcentage']);
+                $remiseTexte = $remiseChoisie['type'] . ' ' . $remiseChoisie['pourcentage'] . '% : ' . $remiseMontant . ' Ar';
+            }
+
+            $net = $sousTotal - $remiseMontant;
+
+            // R11 : Taxe de sejour
+            $taxe = Taxe::calculerTaxe($demande['adultes'], $nombreNuits);
+
+            // R12 : Acompte
+            $acompte = Acompte::calculerAcompte($net, $demande['arrivee'], $jour);
+            $total = $net + $taxe;
+
+            // Affichage du devis complet
+            $lignes = [
+                ['Nombre de nuits', $nombreNuits],
+                ['Sous-total', $sousTotal . ' Ar'],
+                ['Remise', $remiseTexte],
+                ['Net', $net . ' Ar'],
+                ['Taxe de sejour', $taxe . ' Ar'],
+                ['Total', $total . ' Ar'],
+                ['Acompte', $acompte . ' Ar'],
+            ];
+
+            $detail = [];
+            foreach ($nuits as $date => $prix) {
+                $detail[] = [$date, $prix . ' Ar'];
+            }
+
             page([
-                'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+                'resultat' => [
+                    'lignes' => $lignes,
+                    'detail' => $detail,
+                    'reservable' => true,
+                ],
                 'saisie' => $demande,
             ]);
         }
