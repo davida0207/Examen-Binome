@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Validation;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -80,12 +81,18 @@ Flight::route('POST /devis', function () {
             'saisie' => $demande,
         ]);
     } else {
-        // Pour l'instant, juste "demande acceptable"
-        // Le contrôle de disponibilité (R2) sera ajouté par Larissa
-        page([
-            'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
-            'saisie' => $demande,
-        ]);
+        // R2 : Controle de disponibilite (seulement si la demande est valide)
+        if (!Disponibilite::estDisponible($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+            page([
+                'resultat' => ['erreurs' => ['Bungalow occupe sur cette periode']],
+                'saisie' => $demande,
+            ]);
+        } else {
+            page([
+                'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+                'saisie' => $demande,
+            ]);
+        }
     }
 });
 
