@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAKOTOARIMANANA Davida Fiderana
 **Numéro étudiant :** ETU4037
-**Binôme avec :** NOM Prénom (ETU0000)
+**Binôme avec :** RAOLIARISOA Hanitriniaina Larissa (ETU004220 )
 
 ## Mode d'emploi
 
@@ -39,7 +39,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-
 | 1 | `niveau-1` | 4072fbf |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | b1a0640|
 | 3 | `niveau-3` | |
