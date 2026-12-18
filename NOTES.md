@@ -15,6 +15,26 @@
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+- `Validation` : Validation de la demande (R1, R3, R4)
+- `Tarification` : Calcul du prix des nuits, saisons, week-end, séjour minimal (R5, R6, R7)
+
+**Noms de méthodes convenus (Niveau 2) :**
+
+Pour Davida (R5, R6, R7) :
+- `Tarification::coefficientSaison(string $date): int` - Retourne 100 (basse), 120 (moyenne) ou 150 (haute)
+- `Tarification::estWeekend(string $date): bool` - Retourne true si la date est un vendredi ou samedi
+- `Tarification::prixNuit(int $base, string $date): int` - Calcule le prix d'une nuit (base × saison% × week-end% / 10 000)
+- `Tarification::detailNuits(int $base, string $arrivee, string $depart): array` - Retourne un tableau de prix par nuit
+- `Tarification::sejourMinimal(string $arrivee, string $depart): ?string` - Retourne null si OK, sinon message de refus
+
+Pour Larissa (R8 à R12) :
+- `Remises::remiseLongueDuree(int $nombreNuits): ?array` - Retourne ['type' => 'longue durée', 'pourcentage' => X] ou null
+- `Remises::remiseFidelite(PDO $db, string $email, string $dateDuJour, array $nuits): ?array` - Retourne ['type' => 'fidélité', 'pourcentage' => X] ou null
+- `Remises::remiseLaPlusForte(?array $remise1, ?array $remise2): ?array` - Choisit la remise la plus forte (longue durée en cas d'égalité)
+- `Remises::calculerRemise(int $sousTotal, int $pourcentage): int` - Calcule le montant de la remise arrondi
+- `Taxe::calculerTaxe(int $adultes, int $nombreNuits): int` - 2 000 Ar par adulte et par nuit, max 7 nuits
+- `Acompte::calculerAcompte(int $net, string $arrivee, string $dateDuJour): int` - 30% du net arrondi au millier supérieur, ou net entier si arrivée < 7 jours
+
 ## Tableau de chevauchement (Niveau 1)
 
 | Période 1 | Période 2 | Chevauchement ? |
