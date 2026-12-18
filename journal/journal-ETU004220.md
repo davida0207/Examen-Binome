@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAOLIARISOA Hanitriniaina Larissa
+**Numéro étudiant :** ETU004220
+**Binôme avec :** RAKOTOARIMANANA Davida Fiderana (ETU004037)
 
 ## Mode d'emploi
 

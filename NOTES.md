@@ -15,6 +15,10 @@
 
 Classes creees dans `src/` et role de chacune (une ligne par classe).
 
+- Base.php : connexion SQLite (fourni)
+- Dates.php : outils de dates (fourni)
+- Disponibilite.php : verification de disponibilite d'un bungalow (R2) avec une seule requete SQL, peut ignorer une reservation precise
+
 ## Cas limites reperes (au moins 5)
 
 | N° | Exigence | Cas limite | Decision prise | Comment verifie |
