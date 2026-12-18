@@ -67,14 +67,9 @@ Pour Larissa (R8 a R12) :
 
 ## Reponses aux questions
 
-1. Tableau de chevauchement et condition unique :
-   - 10 -> 14 janvier / 14 -> 16 janvier : non (depart le jour de l'arrivee)
-   - 10 -> 14 janvier / 13 -> 15 janvier : oui (nuits 13 et 14 en commun)
-   - 10 -> 20 janvier / 12 -> 13 janvier : oui (nuit 12 en commun)
-   - 10 -> 12 janvier / 10 -> 12 janvier : oui (nuits 10 et 11 en commun)
-
-   Condition unique : deux periodes [A, D) et [a, d) se chevauchent si et seulement si : A < d ET a < D
-   (l'arrivee de l'une est avant le depart de l'autre, dans les deux sens)
+1. Condition unique a deux comparaisons pour le chevauchement de deux periodes [arrivee1, depart1[ et [arrivee2, depart2[ :
+   `arrivee1 < depart2 ET arrivee2 < depart1`
+   Cette condition couvre les quatre cas du tableau.
 
 2. La disponibilite doit accepter une arrivee le jour d'un depart car :
    - Le jour du depart n'est pas une nuit (un client ne dort pas le jour de son depart)
@@ -90,6 +85,14 @@ Pour Larissa (R8 a R12) :
    - La taxe de sejour est de 2 000 Ar par adulte et par nuit, mais uniquement sur les 7 premieres nuits
    - 2 adultes x 2 000 Ar x 7 nuits = 28 000 Ar
    - Les nuits au-dela de la 7eme ne sont pas taxees
+
+5. Une arrivee le 14 juillet 2027 (saison moyenne) et une arrivee le 15 juillet 2027 (haute saison), annulees 13 jours avant, ont des penalites differentes (30 % et 70 %) :
+   - Le 14 juillet est en saison moyenne (120 %), donc les seuils normaux s'appliquent : 7 a 13 jours avant = 30 % de penalite.
+   - Le 15 juillet est en haute saison (150 %), donc les seuils sont doubles (R14) : 13 jours avant en haute saison equivalent a 4 a 13 jours hors haute saison = 70 % de penalite.
+
+6. Pourquoi supprimer la ligne (DELETE) serait une erreur pour la gerante :
+   - Perte de l'historique des annulations (penalite appliquee, remboursement verse).
+   - Perte de l'historique des clients (qui a annule, quand, pour quel montant), utile pour la fidelisation et le suivi.
 
 7. Sequence d'evenements qui produit une double reservation entre la verification et l'insertion :
    - Client A et Client B envoient une demande de reservation en meme temps pour le meme bungalow
