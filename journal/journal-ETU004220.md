@@ -26,7 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 |  18/12 13h20 |  2 |  N2-15 |  e7ee233 |  relecture croisee Tarification.php |    |
 | 9 |  18/12 13h35 |  3 |  N3-07 et N3-08 |  c6abf4d |  route POST /reserver avec transaction BEGIN IMMEDIATE |    |
 | 10 |  18/12 13h40 |  3 |  N3-10 |  27add70 |  script concurrence.php pour preuve transaction |  base en memoire pour eviter blocage SQLite |   |
-| 11 |  18/12 14h15 |  3 |  N3-13 et NOTES.md |  a_verifier |  question 7 repondue, table de decision ajoutee, architecture completee |    |  
+| 11 |  18/12 14h20 |  3 |  N3-13 et NOTES.md |  3ab28b4 |  question 7 repondue, table de decision ajoutee, architecture completee |    |  
   
    
 **Relectures croisées**  
