@@ -138,3 +138,21 @@ Classe ajoutee : `RechercheDates.php`
 - Fonction : Cherche la premiere date d'arrivee a partir de laquelle un nombre de nuits est libre (horizon d'un an)
 - Route ajoutee : `POST /recherche` dans `public/index.php`
 - Formulaire ajoute dans `app/views/accueil.php`
+
+## Bonus B : Declencheur SQL
+
+Fichier cree : `bonus-declencheur.sql`
+- Trigger : `avant_insertion_reservation` (BEFORE INSERT sur table reservation)
+- Fonction : Refuse l'insertion d'une reservation CONFIRMEE qui chevauche une autre reservation CONFIRMEE ou une fermeture
+- Message d'erreur : "CHEVAUCHEMENT"
+- Condition : Le trigger s'applique uniquement quand NEW.statut = 'CONFIRMEE'
+
+Script de test : `test-trigger.php`
+- Test 1 : INSERT sans chevauchement → reussi
+- Test 2 : INSERT avec chevauchement → refuse avec "CHEVAUCHEMENT"
+- Test 3 : INSERT avec statut ANNULEE → reussi (trigger ignore)
+
+**Question bonus :** Le declencheur ne rend pas BEGIN IMMEDIATE inutile car :
+- Le trigger s'execute pendant l'INSERT, APRES que la transaction a commence
+- Deux clients peuvent encore commencer leur transaction simultanement, verifier la disponibilite (sans trigger car pas encore d'INSERT), puis faire l'INSERT en meme temps
+- BEGIN IMMEDIATE verrouille la base des le debut de la transaction, ce qui empeche la situation de concurrence avant meme l'INSERT
