@@ -12,6 +12,8 @@ use Bungalows\Remises;
 use Bungalows\Taxe;
 use Bungalows\Acompte;
 use Bungalows\Annulation;
+use Bungalows\RechercheDates;
+use Bungalows\Dates;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -47,6 +49,8 @@ function demande(): array
         'depart' => (string) $d->depart,
         'adultes' => (int) $d->adultes,
         'enfants' => (int) $d->enfants,
+        'nombre_nuits' => (int) ($d->nombre_nuits ?? 0),
+        'date_debut' => (string) ($d->date_debut ?? ''),
     ];
 }
 
@@ -278,6 +282,54 @@ Flight::route('POST /devis', function () {
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+
+// Bonus A : Prochaine arrivée libre
+Flight::route('POST /recherche', function () {
+    $db = Base::ouvrir();
+    $demande = demande();
+
+    // Récupérer le bungalow
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $stmt->execute([$demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if (!$bungalow) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Numéro de bungalow inexistant'],
+            'saisie' => $demande,
+        ]);
+        return;
+    }
+
+    $nombreNuits = (int) ($demande['nombre_nuits'] ?? 3);
+    $dateDebut = $demande['date_debut'] ?? date('Y-m-d');
+
+    // Chercher la prochaine arrivée libre
+    $prochaineArrivee = RechercheDates::prochaineArriveeLibre(
+        $db,
+        $demande['id_bungalow'],
+        $nombreNuits,
+        $dateDebut
+    );
+
+    if ($prochaineArrivee !== null) {
+        $dateDepart = Dates::ajouter($prochaineArrivee, $nombreNuits);
+        $lignes = [
+            ['Première arrivée libre', $prochaineArrivee],
+            ['Départ correspondant', $dateDepart],
+            ['Nombre de nuits', (string) $nombreNuits],
+        ];
+        page([
+            'resultat' => ['lignes' => $lignes],
+            'saisie' => $demande,
+        ]);
+    } else {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Aucune date libre trouvée dans l\'horizon d\'un an'],
+            'saisie' => $demande,
+        ]);
+    }
+});
 
 Flight::route('POST /annuler/@id', function ($id) {
     $db = Base::ouvrir();
