@@ -23,7 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 |  18/12 12h50 |  2 |  N2-08 a N2-12 |  34f0ec7 |  creation classes Remises, Taxe et Acompte |    |
 | 6 |  18/12 13h05 |  2 |  N2-07 et integration |  55cb430 |  devis complet dans POST /devis |    |
 | 7 |  18/12 13h10 |  2 |  N2-13 |  74c3d71 |  tous les cas A a H corrects, sejour minimal OK |    |
-| 8 |    |    |    |    |    |    |  
+| 8 |  18/12 13h20 |  2 |  N2-15 |  e7ee233 |  relecture croisee Tarification.php |    |  
   
    
 **Relectures croisées**  
@@ -43,7 +43,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | - | - | - |
 | **Niveau** |  **Étiquette Git** |  **Hash** |
 | 1 |  `niveau-1` |  fc73047 |
-| 2 |  `niveau-2` |   |
+| 2 |  `niveau-2` |  74c3d71 |
 | 3 |  `niveau-3` |   |  
   
    
