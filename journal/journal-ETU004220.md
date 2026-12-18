@@ -22,8 +22,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 |  18/12 12h35 |  2 |  N2-01 |  23f1c65 |  architecture niveau 2 et noms des methodes |    |
 | 5 |  18/12 12h50 |  2 |  N2-08 a N2-12 |  34f0ec7 |  creation classes Remises, Taxe et Acompte |    |
 | 6 |  18/12 13h05 |  2 |  N2-07 et integration |  55cb430 |  devis complet dans POST /devis |    |
-| 7 |  18/12 13h10 |  2 |  N2-13 |  74c3d71 |  tous les cas A a H corrects, sejour minimal OK |    |  
-| 3 |    |    |    |    |    |    |  
+| 7 |  18/12 13h10 |  2 |  N2-13 |  74c3d71 |  tous les cas A a H corrects, sejour minimal OK |    |
+| 8 |  18/12 13h20 |  2 |  N2-15 |  e7ee233 |  relecture croisee Tarification.php |    |
+| 9 |  18/12 13h35 |  3 |  N3-07 et N3-08 |  c6abf4d |  route POST /reserver avec transaction BEGIN IMMEDIATE |    |
+| 10 |  18/12 13h40 |  3 |  N3-10 |  27add70 |  script concurrence.php pour preuve transaction |  base en memoire pour eviter blocage SQLite |   |
+| 11 |  18/12 14h20 |  3 |  N3-13 et NOTES.md |  3ab28b4 |  question 7 repondue, table de decision ajoutee, architecture completee |    |  
   
    
 **Relectures croisées**  
@@ -32,8 +35,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |  |  |  |  |  
 | - | - | - | - |  
 | **Niveau** |  **Hash relu** |  **Remarque faite à l'autre** |  **Suite donnée (hash)** |  
-| 1 |  fc73047 |  Code Validation.php correct : R1, R3, R4 bien implementes, procedure d'affichage respectee |  a_verifier |  
-| 2 |    |    |    |  
+| 1 |  fc73047 |  Code Validation.php correct : R1, R3, R4 bien implementes, procedure d'affichage respectee |  ada029c |
+| 2 |  677b6f3 |  Code Tarification.php correct : R5, R6, R7 bien implementes, calculs et arrondis OK |  a_verifier |  
 | 3 |    |    |    |  
   
    
@@ -43,7 +46,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | - | - | - |
 | **Niveau** |  **Étiquette Git** |  **Hash** |
 | 1 |  `niveau-1` |  fc73047 |
-| 2 |  `niveau-2` |   |
+| 2 |  `niveau-2` |  74c3d71 |
 | 3 |  `niveau-3` |   |  
   
    

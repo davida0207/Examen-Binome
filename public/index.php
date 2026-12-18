@@ -59,6 +59,123 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+Flight::route('POST /reserver', function () {
+    $db = Base::ouvrir();
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    // Récupérer le bungalow
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $stmt->execute([$demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if (!$bungalow) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Numéro de bungalow inexistant'],
+            'saisie' => $demande,
+        ]);
+        return;
+    }
+
+    // Validation de la demande (R1, R3, R4)
+    $refus = Validation::validerDemande($demande, $jour, $bungalow);
+
+    if (!empty($refus)) {
+        page([
+            'resultat' => ['erreurs' => $refus],
+            'saisie' => $demande,
+        ]);
+        return;
+    }
+
+    // R2 : Controle de disponibilite
+    $refusDisponibilite = [];
+    if (!Disponibilite::estDisponible($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+        $refusDisponibilite[] = 'Bungalow occupe sur cette periode';
+    }
+
+    // R7 : Controle du sejour minimal
+    $refusSejourMinimal = Tarification::sejourMinimal($demande['arrivee'], $demande['depart']);
+    if ($refusSejourMinimal !== null) {
+        $refusDisponibilite[] = $refusSejourMinimal;
+    }
+
+    if (!empty($refusDisponibilite)) {
+        page([
+            'resultat' => ['erreurs' => $refusDisponibilite],
+            'saisie' => $demande,
+        ]);
+        return;
+    }
+
+    // Calcul du devis complet (R5, R6, R8 a R12)
+    $nuits = Tarification::detailNuits($bungalow['prix_base'], $demande['arrivee'], $demande['depart']);
+    $sousTotal = array_sum($nuits);
+    $nombreNuits = count($nuits);
+
+    $remiseDuree = Remises::remiseLongueDuree($nombreNuits);
+    $remiseFidelite = Remises::remiseFidelite($db, $demande['email'], $jour, array_keys($nuits));
+    $remiseChoisie = Remises::remiseLaPlusForte($remiseDuree, $remiseFidelite);
+
+    $remiseMontant = 0;
+    if ($remiseChoisie !== null) {
+        $remiseMontant = Remises::calculerRemise($sousTotal, $remiseChoisie['pourcentage']);
+    }
+
+    $net = $sousTotal - $remiseMontant;
+    $taxe = Taxe::calculerTaxe($demande['adultes'], $nombreNuits);
+    $acompte = Acompte::calculerAcompte($net, $demande['arrivee'], $jour);
+
+    // R15 : Transaction pour la reservation (verrouillage des le debut)
+    try {
+        $db->exec('BEGIN IMMEDIATE');
+
+        // Re-verifier la disponibilite dans la transaction
+        if (!Disponibilite::estDisponible($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
+            $db->exec('ROLLBACK');
+            page([
+                'message' => ['type' => 'erreur', 'texte' => 'Bungalow occupe (double reservation evitee)'],
+                'saisie' => $demande,
+            ]);
+            return;
+        }
+
+        // Insertion de la reservation
+        $stmt = $db->prepare("
+            INSERT INTO reservation (
+                id_bungalow, nom_client, email, arrivee, depart,
+                adultes, enfants, statut, net, taxe, verse, cree_le
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, 'CONFIRMEE', ?, ?, ?, ?)
+        ");
+        $stmt->execute([
+            $demande['id_bungalow'],
+            $demande['nom_client'],
+            $demande['email'],
+            $demande['arrivee'],
+            $demande['depart'],
+            $demande['adultes'],
+            $demande['enfants'],
+            $net,
+            $taxe,
+            $acompte,
+            $jour,
+        ]);
+
+        $db->exec('COMMIT');
+
+        page([
+            'message' => ['type' => 'ok', 'texte' => 'Reservation enregistree avec succes'],
+            'saisie' => $demande,
+        ]);
+    } catch (Exception $e) {
+        $db->exec('ROLLBACK');
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Erreur lors de la reservation'],
+            'saisie' => $demande,
+        ]);
+    }
+});
+
 Flight::route('POST /devis', function () {
     $db = Base::ouvrir();
     $demande = demande();
