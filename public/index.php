@@ -317,7 +317,7 @@ Flight::route('POST /recherche', function () {
         $lignes = [
             ['Première arrivée libre', $prochaineArrivee],
             ['Départ correspondant', $dateDepart],
-            ['Nombre de nuits', $nombreNuits],
+            ['Nombre de nuits', (string) $nombreNuits],
         ];
         page([
             'resultat' => ['lignes' => $lignes],
