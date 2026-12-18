@@ -19,7 +19,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 |  18/12 11h47 |  0 |  Ajout de docs |  8b640fb |    |    |  
 | 2 |  18/12 11h58 |  1 |  N1-08 |  cc8e4f8 |  sera verifie avec N1-12 |    |
 | 3 |  18/12 12h25 |  1 |  N1-10 et N1-12 |  ea28573 |  Ylang 14-16 refus, 16-18 accepte, Vanille 2-4 refus, 27-2-1 accepte, 8-10 accepte |    |
-| 4 |  18/12 12h35 |  2 |  N2-01 |  23f1c65 |  architecture niveau 2 et noms des methodes |    |  
+| 4 |  18/12 12h35 |  2 |  N2-01 |  23f1c65 |  architecture niveau 2 et noms des methodes |    |
+| 5 |  18/12 12h50 |  2 |  N2-08 a N2-12 |  34f0ec7 |  creation classes Remises, Taxe et Acompte |    |  
 | 3 |    |    |    |    |    |    |  
   
    
