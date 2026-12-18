@@ -20,6 +20,9 @@ Classes creees dans `src/` et role de chacune (une ligne par classe).
 - Disponibilite.php : verification de disponibilite d'un bungalow (R2) avec une seule requete SQL, peut ignorer une reservation precise
 - Validation : Validation de la demande (R1, R3, R4)
 - Tarification : Calcul du prix des nuits, saisons, week-end, sejour minimal (R5, R6, R7)
+- Remises : Remises de longue duree (R8), fidelite (R9), choix de la plus forte (R10)
+- Taxe : Calcul de la taxe de sejour (R11)
+- Acompte : Calcul de l'acompte (R12)
 
 **Noms de methodes convenus (Niveau 2) :**
 
@@ -55,9 +58,12 @@ Pour Larissa (R8 a R12) :
 
 ## Table de decision de l'annulation
 
-| Jours avant l'arrivee | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| Jours avant l'arrivee | Hors haute saison | Haute saison | Penalite (% du net) |
+|---|---|---|---|
+| 14 ou plus | 14 ou plus | 28 ou plus | 0 % |
+| 7 a 13 | 7 a 13 | 14 a 27 | 30 % |
+| 2 a 6 | 2 a 6 | 4 a 13 | 70 % |
+| 0 ou 1, ou arrivee depassee | 0 ou 1 | 0 a 3 | 100 % |
 
 ## Reponses aux questions
 
@@ -84,6 +90,21 @@ Pour Larissa (R8 a R12) :
    - La taxe de sejour est de 2 000 Ar par adulte et par nuit, mais uniquement sur les 7 premieres nuits
    - 2 adultes x 2 000 Ar x 7 nuits = 28 000 Ar
    - Les nuits au-dela de la 7eme ne sont pas taxees
+
+7. Sequence d'evenements qui produit une double reservation entre la verification et l'insertion :
+   - Client A et Client B envoient une demande de reservation en meme temps pour le meme bungalow
+   - Temps T1 : Client A verifie la disponibilite (0 conflits) mais n'insere pas encore
+   - Temps T2 : Client B verifie la disponibilite (0 conflits) car Client A n'a pas encore insere
+   - Temps T3 : Client A insere sa reservation
+   - Temps T4 : Client B insere sa reservation
+   - Resultat : deux reservations pour la meme periode (double reservation)
+   
+   Pourquoi BEGIN IMMEDIATE l'empeche :
+   - BEGIN IMMEDIATE verrouille la base en ecriture des le debut de la transaction
+   - Si Client A commence sa transaction avec BEGIN IMMEDIATE, Client B est bloque des la tentative de verifier
+   - Client B attend que Client A termine (COMMIT ou ROLLBACK)
+   - Quand Client B peut verifier, la reservation de Client A est deja visible (1 conflit)
+   - Client B voit que le bungalow est occupe et refuse la demande
 
 ## Bogue le plus instructif
 
