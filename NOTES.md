@@ -120,3 +120,13 @@ Pour Larissa (R8 a R12) :
 **Cause :** Une erreur de signature de méthode lors de l'écriture du code. La méthode ne vérifie que la durée, pas le nombre d'adultes, donc le paramètre est inutile.
 
 **Correction :** Supprimer le paramètre inutile dans l'appel ligne 24 : `$refusDuree = self::validerDuree($demande['arrivee'], $demande['depart']);`
+
+## Captures d'ecran
+
+Les captures d'ecran sont disponibles dans le dossier `capturesEcran/` :
+- devis.png : Calcul d'un devis (Vanille, 4-7 fevrier 2027)
+- devis-details.png : Details nuit par nuit du devis
+- refus-bungalow-occupe.png : Refus pour indisponibilite (Ylang, 14-16 janvier 2027)
+- reservation-succes.png : Reservation enregistree avec succes
+- resa.png : Liste des reservations
+- annulation-reservation.png : Annulation d'une reservation (refus pour sejour termine)
