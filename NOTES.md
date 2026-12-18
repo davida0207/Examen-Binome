@@ -52,15 +52,26 @@ Pour Larissa (R8 à R12) :
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| Jours avant l'arrivée | Hors haute saison | Haute saison | Pénalité (% du net) |
+|---|---|---|---|
+| 14 ou plus (28 ou plus en HS) | 14 ou plus | 28 ou plus | 0 % |
+| 7 à 13 (14 à 27 en HS) | 7 à 13 | 14 à 27 | 30 % |
+| 2 à 6 (4 à 13 en HS) | 2 à 6 | 4 à 13 | 70 % |
+| 0 ou 1 (0 à 3 en HS), ou arrivée dépassée | 0 ou 1 | 0 à 3 | 100 % |
 
 ## Réponses aux questions
 
 1. Condition unique à deux comparaisons pour le chevauchement de deux périodes [arrivee1, depart1[ et [arrivee2, depart2[ :
    `arrivee1 < depart2 ET arrivee2 < depart1`
-   Cette condition couvre les quatre cas du tableau. 
+   Cette condition couvre les quatre cas du tableau.
+
+5. Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %) :
+   - Le 14 juillet est en saison moyenne (120 %), donc les seuils normaux s'appliquent : 7 à 13 jours avant = 30 % de pénalité.
+   - Le 15 juillet est en haute saison (150 %), donc les seuils sont doublés (R14) : 13 jours avant en haute saison équivalent à 4 à 13 jours hors haute saison = 70 % de pénalité.
+
+6. Pourquoi supprimer la ligne (DELETE) serait une erreur pour la gérante :
+   - Perte de l'historique des annulations (pénalité appliquée, remboursement versé).
+   - Perte de l'historique des clients (qui a annulé, quand, pour quel montant), utile pour la fidélisation et le suivi. 
 
 ## Bogue le plus instructif
 

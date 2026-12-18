@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Validation;
+use Bungalows\Annulation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -92,5 +93,66 @@ Flight::route('POST /devis', function () {
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+
+Flight::route('POST /annuler/@id', function ($id) {
+    $db = Base::ouvrir();
+    $jour = jourDuFormulaire();
+
+    // Récupérer la réservation
+    $stmt = $db->prepare('SELECT * FROM reservation WHERE id = ?');
+    $stmt->execute([$id]);
+    $reservation = $stmt->fetch();
+
+    if (!$reservation) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation inconnue'],
+        ]);
+        return;
+    }
+
+    // Vérifier que la réservation n'est pas déjà annulée
+    if ($reservation['statut'] === 'ANNULEE') {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation déjà annulée'],
+        ]);
+        return;
+    }
+
+    // Vérifier que la date d'annulation n'est pas égale ou postérieure au départ
+    if ($jour >= $reservation['depart']) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Séjour terminé, annulation impossible'],
+        ]);
+        return;
+    }
+
+    // Calculer la pénalité (R13, R14)
+    $penalite = Annulation::penalite($jour, $reservation['arrivee'], $reservation['net']);
+    $remboursement = Annulation::calculerRemboursement($reservation['verse'], $penalite['montant']);
+
+    // Mettre à jour la réservation (suppression logique)
+    $stmt = $db->prepare('UPDATE reservation SET statut = ?, penalite = ?, remboursement = ?, annulee_le = ? WHERE id = ?');
+    $stmt->execute([
+        'ANNULEE',
+        $penalite['montant'],
+        $remboursement['remboursement'],
+        $jour,
+        $id,
+    ]);
+
+    // Afficher le résultat
+    $lignes = [
+        ['Net', number_format($reservation['net'], 0, ' ', ' ') . ' Ar'],
+        ['Versé', number_format($reservation['verse'], 0, ' ', ' ') . ' Ar'],
+        ['Pénalité (' . $penalite['pourcentage'] . '%)', number_format($penalite['montant'], 0, ' ', ' ') . ' Ar'],
+        ['Remboursement', number_format($remboursement['remboursement'], 0, ' ', ' ') . ' Ar'],
+        ['Reste dû', number_format($remboursement['reste_du'], 0, ' ', ' ') . ' Ar'],
+    ];
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Réservation annulée'],
+        'resultat' => ['lignes' => $lignes],
+    ]);
+});
 
 Flight::start();
