@@ -54,7 +54,11 @@ Pour Larissa (R8 a R12) :
 
 | N° | Exigence | Cas limite | Decision prise | Comment verifie |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Date invalide : 30 février 2027 | Refus "Date d'arrivée invalide" | Test avec curl ou modification du formulaire HTML |
+| 2 | R3 | Capacité : 2 adultes + 3 enfants dans bungalow 2 places (2 + ceil(3/2) = 4 > 2) | Refus "Capacité dépassée : 4 places pour 2" | Formulaire Vanille 2 adultes/3 enfants |
+| 3 | R4 | Arrivée dans le passé : date du jour 2026-12-18, arrivée 2026-12-10 | Refus "L'arrivée ne peut pas être dans le passé" | Formulaire avec date antérieure à la date du jour simulée |
+| 4 | R4 | Séjour de 30 nuits exactement (limite maximale) | Accepté (<= 30) | Calculer nuits entre deux dates séparées de 30 jours |
+| 5 | R2 | Arrivée le jour d'un départ : départ 14 janvier, arrivée 14 janvier | Accepté (ne se chevauchent pas) | Condition arrivee < depart ET :arrivee < depart = 14 < 14 = faux |
 
 ## Table de decision de l'annulation
 
@@ -111,4 +115,8 @@ Pour Larissa (R8 a R12) :
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptome, la cause, la correction.
+**Symptôme :** La méthode `validerDuree` dans Validation.php est appelée avec 3 paramètres (arrivee, depart, adultes) mais ne prend que 2 paramètres (arrivee, depart). Le paramètre adultes n'est pas utilisé.
+
+**Cause :** Une erreur de signature de méthode lors de l'écriture du code. La méthode ne vérifie que la durée, pas le nombre d'adultes, donc le paramètre est inutile.
+
+**Correction :** Supprimer le paramètre inutile dans l'appel ligne 24 : `$refusDuree = self::validerDuree($demande['arrivee'], $demande['depart']);`

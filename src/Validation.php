@@ -21,7 +21,7 @@ final class Validation
         }
 
         // R4 : Séjour de 30 nuits au plus, au moins un adulte
-        $refusDuree = self::validerDuree($demande['arrivee'], $demande['depart'], $demande['adultes']);
+        $refusDuree = self::validerDuree($demande['arrivee'], $demande['depart']);
         if ($refusDuree !== null) {
             $refus[] = $refusDuree;
         }
