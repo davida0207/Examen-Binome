@@ -24,6 +24,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 12h02 | 1 | Jeux d'essai validation N1-11 | `80f907e` | 8 tests passés | - |
 | 5 | 18/12 12h23 | 2 | NOTES.md : noms de méthodes Niveau 2 | `65b0a57` | - | - |
 | 6 | 18/12 12h23 | 2 | Création classe Tarification.php (R5, R6, R7) | `65b0a57` | Tests prix et séjour minimal passés | - |
+| 7 | 18/12 13h59 | 3 | NOTES.md : table de décision annulation, Questions 5 et 6 | `82d62f3` | - | - |
+| 8 | 18/12 13h59 | 3 | Création classe Annulation.php (R13, R14) | `82d62f3` | Tests pénalité passés | - |
+| 9 | 18/12 13h59 | 3 | Route POST /annuler/@id dans index.php | `82d62f3` | - | - |
 
 ## Relectures croisées
 
@@ -41,4 +44,4 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|
 | 1 | `niveau-1` | 4072fbf |
 | 2 | `niveau-2` | b1a0640|
-| 3 | `niveau-3` | |
+| 3 | `niveau-3` | a060770|
