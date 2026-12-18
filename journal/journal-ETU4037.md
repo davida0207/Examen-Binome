@@ -1,7 +1,7 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Nom et prénom :** RAKOTOARIMANANA Davida Fiderana
+**Numéro étudiant :** ETU4037
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Mode d'emploi
@@ -18,9 +18,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 11h50 | 1 | NOTES.md : répartition, tableau chevauchement, Question 1 | `81fa93e` | - | - |
+| 2 | 18/12 12h00 | 1 | Création classe Validation.php (R1, R3, R4) | `80f907e` | - | - |
+| 3 | 18/12 12h00 | 1 | Route POST /devis dans index.php | `80f907e` | - | - |
+| 4 | 18/12 12h02 | 1 | Jeux d'essai validation N1-11 | `80f907e` | 8 tests passés | - |
 
 ## Relectures croisées
 
@@ -36,6 +37,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |4072fbf|
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |

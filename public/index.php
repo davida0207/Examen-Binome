@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,8 +53,43 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+Flight::route('POST /devis', function () {
+    $db = Base::ouvrir();
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    // Récupérer le bungalow
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $stmt->execute([$demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if (!$bungalow) {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => 'Numéro de bungalow inexistant'],
+            'saisie' => $demande,
+        ]);
+        return;
+    }
+
+    // Validation de la demande (R1, R3, R4)
+    $refus = Validation::validerDemande($demande, $jour, $bungalow);
+
+    if (!empty($refus)) {
+        page([
+            'resultat' => ['erreurs' => $refus],
+            'saisie' => $demande,
+        ]);
+    } else {
+        // Pour l'instant, juste "demande acceptable"
+        // Le contrôle de disponibilité (R2) sera ajouté par Larissa
+        page([
+            'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+            'saisie' => $demande,
+        ]);
+    }
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
