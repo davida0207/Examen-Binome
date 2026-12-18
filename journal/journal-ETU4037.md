@@ -22,6 +22,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 12h00 | 1 | Création classe Validation.php (R1, R3, R4) | `80f907e` | - | - |
 | 3 | 18/12 12h00 | 1 | Route POST /devis dans index.php | `80f907e` | - | - |
 | 4 | 18/12 12h02 | 1 | Jeux d'essai validation N1-11 | `80f907e` | 8 tests passés | - |
+| 5 | 18/12 12h23 | 2 | NOTES.md : noms de méthodes Niveau 2 | `65b0a57` | - | - |
+| 6 | 18/12 12h23 | 2 | Création classe Tarification.php (R5, R6, R7) | `65b0a57` | Tests prix et séjour minimal passés | - |
 
 ## Relectures croisées
 
@@ -37,6 +39,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | 4072fbf |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
