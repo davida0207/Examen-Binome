@@ -130,3 +130,11 @@ Les captures d'ecran sont disponibles dans le dossier `capturesEcran/` :
 - reservation-succes.png : Reservation enregistree avec succes
 - resa.png : Liste des reservations
 - annulation-reservation.png : Annulation d'une reservation (refus pour sejour termine)
+
+## Bonus A : Prochaine arrivee libre
+
+Classe ajoutee : `RechercheDates.php`
+- Methode : `RechercheDates::prochaineArriveeLibre(PDO $db, int $idBungalow, int $nombreNuits, string $dateDebut): ?string`
+- Fonction : Cherche la premiere date d'arrivee a partir de laquelle un nombre de nuits est libre (horizon d'un an)
+- Route ajoutee : `POST /recherche` dans `public/index.php`
+- Formulaire ajoute dans `app/views/accueil.php`
