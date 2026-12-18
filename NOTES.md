@@ -67,17 +67,32 @@ Pour Larissa (R8 a R12) :
 
 ## Reponses aux questions
 
-1. Condition unique à deux comparaisons pour le chevauchement de deux périodes [arrivee1, depart1[ et [arrivee2, depart2[ :
+1. Condition unique a deux comparaisons pour le chevauchement de deux periodes [arrivee1, depart1[ et [arrivee2, depart2[ :
    `arrivee1 < depart2 ET arrivee2 < depart1`
-   Cette condition couvre les quatre cas du tableau. 
+   Cette condition couvre les quatre cas du tableau.
 
-5. Une arrivée le 14 juillet 2027 (saison moyenne) et une arrivée le 15 juillet 2027 (haute saison), annulées 13 jours avant, ont des pénalités différentes (30 % et 70 %) :
-   - Le 14 juillet est en saison moyenne (120 %), donc les seuils normaux s'appliquent : 7 à 13 jours avant = 30 % de pénalité.
-   - Le 15 juillet est en haute saison (150 %), donc les seuils sont doublés (R14) : 13 jours avant en haute saison équivalent à 4 à 13 jours hors haute saison = 70 % de pénalité.
+2. La disponibilite doit accepter une arrivee le jour d'un depart car :
+   - Le jour du depart n'est pas une nuit (un client ne dort pas le jour de son depart)
+   - Dans la vie reelle : un client qui part le 14 janvier a 11h peut laisser la chambre propre pour un autre client qui arrive le 14 janvier a 15h
+   - Cela permet une meilleure utilisation du bungalow (pas de jour vide inutile)
+   - Le nettoyage peut se faire entre le depart et l'arrivee
 
-6. Pourquoi supprimer la ligne (DELETE) serait une erreur pour la gérante :
-   - Perte de l'historique des annulations (pénalité appliquée, remboursement versé).
-   - Perte de l'historique des clients (qui a annulé, quand, pour quel montant), utile pour la fidélisation et le suivi. 
+3. Difference entre "non cumulable" (R10) et "non applicable" (R9) :
+   - Non cumulable (R10) : les deux remises existent mais on ne peut pas les appliquer ensemble, on choisit la plus forte (exemple C : remise de fidelite 8% existe mais la remise de longue duree 10% est plus forte, donc on applique celle-la)
+   - Non applicable (R9) : la remise de fidelite n'existe pas du tout dans certaines conditions (exemple E : haute saison, donc la remise de fidelite est totalement desactivee)
+
+4. Pourquoi la taxe est de 28 000 Ar pour 14 nuits dans l'exemple F :
+   - La taxe de sejour est de 2 000 Ar par adulte et par nuit, mais uniquement sur les 7 premieres nuits
+   - 2 adultes x 2 000 Ar x 7 nuits = 28 000 Ar
+   - Les nuits au-dela de la 7eme ne sont pas taxees
+
+5. Une arrivee le 14 juillet 2027 (saison moyenne) et une arrivee le 15 juillet 2027 (haute saison), annulees 13 jours avant, ont des penalites differentes (30 % et 70 %) :
+   - Le 14 juillet est en saison moyenne (120 %), donc les seuils normaux s'appliquent : 7 a 13 jours avant = 30 % de penalite.
+   - Le 15 juillet est en haute saison (150 %), donc les seuils sont doubles (R14) : 13 jours avant en haute saison equivalent a 4 a 13 jours hors haute saison = 70 % de penalite.
+
+6. Pourquoi supprimer la ligne (DELETE) serait une erreur pour la gerante :
+   - Perte de l'historique des annulations (penalite appliquee, remboursement verse).
+   - Perte de l'historique des clients (qui a annule, quand, pour quel montant), utile pour la fidelisation et le suivi.
 
 7. Sequence d'evenements qui produit une double reservation entre la verification et l'insertion :
    - Client A et Client B envoient une demande de reservation en meme temps pour le meme bungalow

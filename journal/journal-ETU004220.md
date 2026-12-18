@@ -27,7 +27,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 9 |  18/12 13h35 |  3 |  N3-07 et N3-08 |  c6abf4d |  route POST /reserver avec transaction BEGIN IMMEDIATE |    |
 | 10 |  18/12 13h40 |  3 |  N3-10 |  27add70 |  script concurrence.php pour preuve transaction |  base en memoire pour eviter blocage SQLite |   |
 | 11 |  18/12 14h20 |  3 |  N3-13 et NOTES.md |  3ab28b4 |  question 7 repondue, table de decision ajoutee, architecture completee |    |
-| 12 |  18/12 14h45 |  3 |  N3-11 et N3-15 |  48987e3 |  tests reservation OK (creation, double refuse, annulation, recreation), relecture Annulation.php correcte |    |  
+| 12 |  18/12 14h45 |  3 |  N3-11 et N3-15 |  a_verifier |  tests reservation OK (creation, double refuse, annulation, recreation), relecture Annulation.php correcte |    |  
   
    
 **Relectures croisées**  
@@ -38,7 +38,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | **Niveau** |  **Hash relu** |  **Remarque faite à l'autre** |  **Suite donnée (hash)** |  
 | 1 |  fc73047 |  Code Validation.php correct : R1, R3, R4 bien implementes, procedure d'affichage respectee |  ada029c |
 | 2 |  677b6f3 |  Code Tarification.php correct : R5, R6, R7 bien implementes, calculs et arrondis OK |  a_verifier |  
-| 3 |  48987e3 |  Code Annulation.php correct : R13 et R14 bien implementes, penalites et seuils haute saison OK |  48987e3 |  
+| 3 |  37fb0df |  Code Annulation.php correct : R13 et R14 bien implementes, penalites et seuils haute saison OK |  a_verifier |  
   
    
 **Étiquettes de fin de niveau posées par moi**
@@ -48,6 +48,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | **Niveau** |  **Étiquette Git** |  **Hash** |
 | 1 |  `niveau-1` |  fc73047 |
 | 2 |  `niveau-2` |  74c3d71 |
-| 3 |  `niveau-3` |  48987e3 |  
+| 3 |  `niveau-3` |  a_verifier |  
   
    
