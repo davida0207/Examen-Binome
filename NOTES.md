@@ -1,52 +1,51 @@
 # Notes du binome
 
-**Binôme :** RAKOTOARIMANANA Davida Fiderana  ETU004037 (A) et RAOLIARISOA Hanitriniaina Larissa ETU004220 (B)
+**Binome :** RAKOTOARIMANANA Davida Fiderana  ETU004037 (A) et RAOLIARISOA Hanitriniaina Larissa ETU004220 (B)
 **Groupe / classe :** A / P-18
 
 ## Repartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
-| 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
-| 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
+| 1 | Validation de la demande (R1, R3, R4) | Disponibilite (R2) |
+| 2 | Saisons, week-end, sejour minimal (R5 a R7) | Remises, taxe, acompte (R8 a R12) |
+| 3 | Annulation (R13, R14) | Reservation sure (R9, R15) |
 
 ## Architecture choisie
 
 Classes creees dans `src/` et role de chacune (une ligne par classe).
+
 - Base.php : connexion SQLite (fourni)
 - Dates.php : outils de dates (fourni)
 - Disponibilite.php : verification de disponibilite d'un bungalow (R2) avec une seule requete SQL, peut ignorer une reservation precise
-- `Validation` : Validation de la demande (R1, R3, R4)
-- `Tarification` : Calcul du prix des nuits, saisons, week-end, séjour minimal (R5, R6, R7)
+- Validation : Validation de la demande (R1, R3, R4)
+- Tarification : Calcul du prix des nuits, saisons, week-end, sejour minimal (R5, R6, R7)
 
-**Noms de méthodes convenus (Niveau 2) :**
+**Noms de methodes convenus (Niveau 2) :**
 
 Pour Davida (R5, R6, R7) :
-- `Tarification::coefficientSaison(string $date): int` - Retourne 100 (basse), 120 (moyenne) ou 150 (haute)
-- `Tarification::estWeekend(string $date): bool` - Retourne true si la date est un vendredi ou samedi
-- `Tarification::prixNuit(int $base, string $date): int` - Calcule le prix d'une nuit (base × saison% × week-end% / 10 000)
-- `Tarification::detailNuits(int $base, string $arrivee, string $depart): array` - Retourne un tableau de prix par nuit
-- `Tarification::sejourMinimal(string $arrivee, string $depart): ?string` - Retourne null si OK, sinon message de refus
+- Tarification::coefficientSaison(string $date): int - Retourne 100 (basse), 120 (moyenne) ou 150 (haute)
+- Tarification::estWeekend(string $date): bool - Retourne true si la date est un vendredi ou samedi
+- Tarification::prixNuit(int $base, string $date): int - Calcule le prix d'une nuit (base x saison% x week-end% / 10 000)
+- Tarification::detailNuits(int $base, string $arrivee, string $depart): array - Retourne un tableau de prix par nuit
+- Tarification::sejourMinimal(string $arrivee, string $depart): ?string - Retourne null si OK, sinon message de refus
 
-Pour Larissa (R8 à R12) :
-- `Remises::remiseLongueDuree(int $nombreNuits): ?array` - Retourne ['type' => 'longue durée', 'pourcentage' => X] ou null
-- `Remises::remiseFidelite(PDO $db, string $email, string $dateDuJour, array $nuits): ?array` - Retourne ['type' => 'fidélité', 'pourcentage' => X] ou null
-- `Remises::remiseLaPlusForte(?array $remise1, ?array $remise2): ?array` - Choisit la remise la plus forte (longue durée en cas d'égalité)
-- `Remises::calculerRemise(int $sousTotal, int $pourcentage): int` - Calcule le montant de la remise arrondi
-- `Taxe::calculerTaxe(int $adultes, int $nombreNuits): int` - 2 000 Ar par adulte et par nuit, max 7 nuits
-- `Acompte::calculerAcompte(int $net, string $arrivee, string $dateDuJour): int` - 30% du net arrondi au millier supérieur, ou net entier si arrivée < 7 jours
+Pour Larissa (R8 a R12) :
+- Remises::remiseLongueDuree(int $nombreNuits): ?array - Retourne ['type' => 'longue duree', 'pourcentage' => X] ou null
+- Remises::remiseFidelite(PDO $db, string $email, string $dateDuJour, array $nuits): ?array - Retourne ['type' => 'fidelite', 'pourcentage' => X] ou null
+- Remises::remiseLaPlusForte(?array $remise1, ?array $remise2): ?array - Choisit la remise la plus forte (longue duree en cas d'egalite)
+- Remises::calculerRemise(int $sousTotal, int $pourcentage): int - Calcule le montant de la remise arrondi
+- Taxe::calculerTaxe(int $adultes, int $nombreNuits): int - 2 000 Ar par adulte et par nuit, max 7 nuits
+- Acompte::calculerAcompte(int $net, string $arrivee, string $dateDuJour): int - 30% du net arrondi au millier superieur, ou net entier si arrivee < 7 jours
 
 ## Tableau de chevauchement (Niveau 1)
 
-| Période 1 | Période 2 | Chevauchement ? |
+| Periode 1 | Periode 2 | Chevauchement ? |
 |---|---|---|
-| 10 → 14 janvier | 14 → 16 janvier | non |
-| 10 → 14 janvier | 13 → 15 janvier | oui |
-| 10 → 20 janvier | 12 → 13 janvier | oui |
-| 10 → 12 janvier | 10 → 12 janvier | oui |
-
-## Cas limites repérés (au moins 5)
+| 10 -> 14 janvier | 14 -> 16 janvier | non |
+| 10 -> 14 janvier | 13 -> 15 janvier | oui |
+| 10 -> 20 janvier | 12 -> 13 janvier | oui |
+| 10 -> 12 janvier | 10 -> 12 janvier | oui |
 
 ## Cas limites reperes (au moins 5)
 
@@ -76,9 +75,15 @@ Pour Larissa (R8 à R12) :
    - Dans la vie reelle : un client qui part le 14 janvier a 11h peut laisser la chambre propre pour un autre client qui arrive le 14 janvier a 15h
    - Cela permet une meilleure utilisation du bungalow (pas de jour vide inutile)
    - Le nettoyage peut se faire entre le depart et l'arrivee
-1. Condition unique à deux comparaisons pour le chevauchement de deux périodes [arrivee1, depart1[ et [arrivee2, depart2[ :
-   `arrivee1 < depart2 ET arrivee2 < depart1`
-   Cette condition couvre les quatre cas du tableau. 
+
+3. Difference entre "non cumulable" (R10) et "non applicable" (R9) :
+   - Non cumulable (R10) : les deux remises existent mais on ne peut pas les appliquer ensemble, on choisit la plus forte (exemple C : remise de fidelite 8% existe mais la remise de longue duree 10% est plus forte, donc on applique celle-la)
+   - Non applicable (R9) : la remise de fidelite n'existe pas du tout dans certaines conditions (exemple E : haute saison, donc la remise de fidelite est totalement desactivee)
+
+4. Pourquoi la taxe est de 28 000 Ar pour 14 nuits dans l'exemple F :
+   - La taxe de sejour est de 2 000 Ar par adulte et par nuit, mais uniquement sur les 7 premieres nuits
+   - 2 adultes x 2 000 Ar x 7 nuits = 28 000 Ar
+   - Les nuits au-dela de la 7eme ne sont pas taxees
 
 ## Bogue le plus instructif
 
