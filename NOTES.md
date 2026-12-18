@@ -18,6 +18,19 @@ Classes creees dans `src/` et role de chacune (une ligne par classe).
 - Base.php : connexion SQLite (fourni)
 - Dates.php : outils de dates (fourni)
 - Disponibilite.php : verification de disponibilite d'un bungalow (R2) avec une seule requete SQL, peut ignorer une reservation precise
+- Validation.php : validation de la demande (R1, R3, R4) - Davida
+- Tarification.php : calcul du prix des nuits (R5, R6) et sejour minimal (R7) - Davida
+  - methode prixNuit(string $date, int $prixBase) : int
+  - methode saison(string $date) : int (100, 120 ou 150)
+  - methode estWeekend(string $date) : bool
+  - methode sejourMinimal(array $nuits) : int (1, 3 ou 5)
+- Remises.php : remises de longue duree (R8), fidelite (R9), non-cumul (R10) - Larissa
+  - methode remiseLongueDuree(int $nombreNuits) : int (0, 10 ou 15)
+  - methode remiseFidelite(PDO $db, string $email, string $dateJour, array $nuits) : int (0, 5 ou 8)
+  - methode remiseLaPlusForte(int $remiseDuree, int $remiseFidelite) : array [type, pourcentage]
+- Paiement.php : taxe de sejour (R11) et acompte (R12) - Larissa
+  - methode taxeSejour(int $adultes, int $nombreNuits) : int
+  - methode acompte(int $net, string $arrivee, string $dateJour) : int
 ## Tableau de chevauchement (Niveau 1)
 
 | Période 1 | Période 2 | Chevauchement ? |
