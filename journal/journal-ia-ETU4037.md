@@ -1,7 +1,7 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Nom et prénom :** RAKOTOARIMANANA  Davida Fiderana
+**Numéro étudiant :** ETU4037
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Règle
