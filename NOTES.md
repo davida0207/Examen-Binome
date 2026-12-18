@@ -1,37 +1,45 @@
-# Notes du binôme
+# Notes du binome
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binome :** Davida (A) et Larissa (B)
 **Groupe / classe :**
 
-## Répartition du travail
+## Repartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande (R1, R3, R4) | Disponibilite (R2) |
+| 2 | Saisons, week-end, sejour minimal (R5 a R7) | Remises, taxe, acompte (R8 a R12) |
+| 3 | Annulation (R13, R14) | Reservation sure (R9, R15) |
 
 ## Architecture choisie
 
-Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+Classes creees dans `src/` et role de chacune (une ligne par classe).
 
-## Cas limites repérés (au moins 5)
+## Cas limites reperes (au moins 5)
 
-| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
+| N° | Exigence | Cas limite | Decision prise | Comment verifie |
 |---|---|---|---|---|
 | 1 | | | | |
 
-## Table de décision de l'annulation
+## Table de decision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
+| Jours avant l'arrivee | Hors haute saison | Haute saison |
 |---|---|---|
 | | | |
 
-## Réponses aux questions
+## Reponses aux questions
 
-1. 
-2. 
+1. Tableau de chevauchement et condition unique :
+   - 10 -> 14 janvier / 14 -> 16 janvier : non (depart le jour de l'arrivee)
+   - 10 -> 14 janvier / 13 -> 15 janvier : oui (nuits 13 et 14 en commun)
+   - 10 -> 20 janvier / 12 -> 13 janvier : oui (nuit 12 en commun)
+   - 10 -> 12 janvier / 10 -> 12 janvier : oui (nuits 10 et 11 en commun)
+   
+   Condition unique : deux periodes [A, D) et [a, d) se chevauchent si et seulement si : A < d ET a < D
+   (l'arrivee de l'une est avant le depart de l'autre, dans les deux sens)
+
+2.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Cinq lignes : le symptome, la cause, la correction.
